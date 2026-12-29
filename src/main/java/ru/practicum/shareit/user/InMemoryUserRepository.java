@@ -16,7 +16,9 @@ public class InMemoryUserRepository implements UserRepository {
 
     @Override
     public User save(User user) {
-        user.setId(nextId++);
+        if (user.getId() == null) {
+            user.setId(nextId++);
+        }
         users.put(user.getId(), user);
         return user;
     }

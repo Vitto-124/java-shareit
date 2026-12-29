@@ -16,7 +16,9 @@ public class InMemoryItemRepository implements ItemRepository {
 
     @Override
     public Item save(Item item) {
-        item.setId(nextId++);
+        if (item.getId() == null) {
+            item.setId(nextId++);
+        }
         items.put(item.getId(), item);
         return item;
     }

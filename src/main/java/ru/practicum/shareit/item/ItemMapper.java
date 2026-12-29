@@ -2,6 +2,7 @@ package ru.practicum.shareit.item;
 
 import ru.practicum.shareit.item.dto.ItemDto;
 import ru.practicum.shareit.item.model.Item;
+import ru.practicum.shareit.request.ItemRequest;
 
 public final class ItemMapper {
 
@@ -19,11 +20,16 @@ public final class ItemMapper {
     }
 
     public static Item toItem(ItemDto itemDto) {
+        return toItem(itemDto, null);
+    }
+
+    public static Item toItem(ItemDto itemDto, ItemRequest request) {
         return Item.builder()
                 .id(itemDto.getId())
                 .name(itemDto.getName())
                 .description(itemDto.getDescription())
                 .available(itemDto.getAvailable())
+                .request(request)
                 .build();
     }
 }
